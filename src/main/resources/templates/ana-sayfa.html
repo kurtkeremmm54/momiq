@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{menu.anaSayfa}, ~{::main}, 'ana-sayfa')}">
+<main id="icerik">
+    <!-- Takip sürerken: hafta, kalan süre ve bugünün gelişimi -->
+    <section class="kahraman" th:if="${takipSuruyor}">
+        <div class="halka" th:data-cizim-hafta="${gebelik.hafta}" role="img" th:aria-label="#{anasayfa.halka(${gebelik.hafta})}"></div>
+        <div>
+            <p class="selam" th:text="#{anasayfa.selam(${kullanici.ad})}"></p>
+            <h1><span class="sayi" th:text="${gebelik.hafta}"></span> <span th:text="#{genel.hafta}"></span>
+                <span class="sayi" th:text="${gebelik.gun}"></span> <span th:text="#{genel.gun}"></span></h1>
+            <p class="buyuk" th:if="${gebelik.kalanGun > 0}" th:text="#{anasayfa.kalan(${gebelik.kalanGun})}"></p>
+            <p class="buyuk" th:if="${gebelik.kalanGun <= 0}" th:text="#{anasayfa.tarihGeldi}"></p>
+            <p><span th:text="#{kurulum.dogumTarihi}"></span>: <time th:datetime="${gebelik.tahminiDogumTarihi}" class="tarih"></time>
+               · <a href="/kurulum" th:text="#{genel.degistir}"></a></p>
+        </div>
+    </section>
+    <section class="kart seftali" th:if="${takipSuruyor}" aria-labelledby="bugun-baslik">
+        <h2 id="bugun-baslik" th:text="#{anasayfa.bugunBebegim}"></h2>
+        <div id="bugun-gelisim"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></div>
+        <a href="/gelisim" class="devam" th:text="#{anasayfa.haftaninTamami}"></a>
+    </section>
+
+    <!-- Takip sürmüyorken: bebekle ilgili içerik gösterilmez -->
+    <section class="kart lavanta sakin" th:unless="${takipSuruyor}">
+        <h1 th:text="#{anasayfa.merhaba(${kullanici.ad})}"></h1>
+        <p class="buyuk" th:text="#{'durum.anasayfa.' + ${gebelik.durum}}"></p>
+        <div class="dugmeler">
+            <a class="dugme ikincil" href="/gebelik-durumu" th:text="#{durum.baslik}"></a>
+            <a class="dugme ikincil" href="/hesap" th:text="#{hesap.baslik}"></a>
+        </div>
+    </section>
+
+    <section class="kisayollar" th:aria-label="#{anasayfa.kisayollar}">
+        <a class="kisayol pembe" href="/tekme-sayaci" th:if="${takipSuruyor}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ayak"/></svg><h2 th:text="#{menu.tekme}"></h2><p id="ozet-tekme" th:text="#{anasayfa.tekmeBos}"></p></a>
+        <a class="kisayol adacayi" href="/kilo"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#terazi"/></svg><h2 th:text="#{menu.kilo}"></h2><p id="ozet-kilo" th:text="#{anasayfa.kiloBos}"></p></a>
+        <a class="kisayol lavanta" href="/randevular"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#takvim"/></svg><h2 th:text="#{menu.randevular}"></h2><p id="ozet-randevu" th:text="#{anasayfa.randevuBos}"></p></a>
+        <a class="kisayol seftali yalniz-zengin" href="/notlar"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#not"/></svg><h2 th:text="#{menu.notlar}"></h2><p id="ozet-not" th:text="#{anasayfa.notBos}"></p></a>
+    </section>
+
+    <a class="kart asistan-kisayolu" href="/asistan">
+        <svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#sohbet"/></svg>
+        <span><strong th:text="#{anasayfa.asistan}"></strong><br><span th:text="#{anasayfa.asistanMetin}"></span></span>
+    </a>
+
+    <section class="kart" id="gunluk" aria-labelledby="gunluk-baslik">
+        <h2 id="gunluk-baslik" th:text="#{gunluk.baslik}"></h2>
+        <p th:text="#{gunluk.aciklama}"></p>
+        <form id="gunluk-formu" class="form">
+            <p class="form-hata" role="alert" hidden></p>
+            <fieldset class="ruh-halleri">
+                <legend th:text="#{gunluk.ruhHali}"></legend>
+                <label th:each="hal : ${T(com.momiq.model.RuhHali).values()}"><input type="radio" name="ruhHali" th:value="${hal}"><span><svg class="simge" aria-hidden="true"><use th:href="'/resimler/simgeler.svg#yuz-' + ${hal}"/></svg><span th:text="#{'ruh.' + ${hal}}"></span></span></label>
+            </fieldset>
+            <fieldset class="etiketler yalniz-zengin">
+                <legend th:text="#{gunluk.belirtiler}"></legend>
+                <label th:each="belirti : ${ {'BULANTI','YORGUNLUK','UYKU_SORUNU','BEL_AGRISI','MIDE_YANMASI','SISLIK','KRAMP','BAS_AGRISI'} }"><input type="checkbox" name="belirti" th:value="${belirti}"><span th:text="#{'belirti.' + ${belirti}}"></span></label>
+            </fieldset>
+            <label class="yalniz-zengin"><span th:text="#{gunluk.not}"></span><textarea name="aciklama" maxlength="500" rows="2"></textarea></label>
+            <p><small th:text="#{gunluk.uyari}"></small></p>
+            <div class="dugmeler"><button class="dugme" th:text="#{genel.kaydet}"></button>
+            <button type="button" class="dugme ikincil" id="gunluk-sil" hidden th:text="#{gunluk.sil}"></button></div>
+        </form>
+    </section>
+</main>
+</html>

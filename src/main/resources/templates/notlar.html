@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{not.baslik}, ~{::main}, 'notlar')}">
+<main id="icerik">
+    <div class="sayfa-basligi yan-yana"><h1 th:text="#{not.baslik}"></h1>
+        <button type="button" class="dugme" id="yeni"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#arti"/></svg><span th:text="#{not.yeni}"></span></button></div>
+    <section id="notlar" class="not-duzeni" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></section>
+    <dialog class="pencere" id="not-penceresi" aria-labelledby="pencere-baslik">
+        <form class="form" id="not-formu">
+            <h2 id="pencere-baslik" th:text="#{not.yeni}"></h2>
+            <p class="form-hata" role="alert" hidden></p>
+            <label><span th:text="#{alan.baslik}"></span><input name="baslik" maxlength="120" required></label>
+            <label><span th:text="#{not.metin}"></span><textarea name="metin" maxlength="5000" rows="8"></textarea></label>
+            <div class="dugmeler"><button type="button" class="dugme ikincil" data-kapat th:text="#{genel.vazgec}"></button><button class="dugme" th:text="#{genel.kaydet}"></button></div>
+        </form>
+    </dialog>
+</main>
+</html>

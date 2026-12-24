@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{randevu.baslik}, ~{::main}, 'randevular')}">
+<main id="icerik">
+    <div class="sayfa-basligi yan-yana"><h1 th:text="#{randevu.baslik}"></h1>
+        <button type="button" class="dugme" id="yeni"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#arti"/></svg><span th:text="#{randevu.yeni}"></span></button></div>
+    <div class="takvim-duzeni">
+        <section class="kart takvim" aria-labelledby="ay-adi">
+            <div class="takvim-ust">
+                <button type="button" class="yuvarlak" id="onceki-ay" th:aria-label="#{randevu.oncekiAy}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#geri"/></svg></button>
+                <h2 id="ay-adi" aria-live="polite"></h2>
+                <button type="button" class="yuvarlak" id="sonraki-ay" th:aria-label="#{randevu.sonrakiAy}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ileri"/></svg></button>
+            </div>
+            <div class="gunler" id="gunler"></div>
+        </section>
+        <section id="randevular" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></section>
+    </div>
+    <dialog class="pencere" id="randevu-penceresi" aria-labelledby="pencere-baslik">
+        <form class="form" id="randevu-formu">
+            <h2 id="pencere-baslik" th:text="#{randevu.yeni}"></h2>
+            <p class="form-hata" role="alert" hidden></p>
+            <label><span th:text="#{alan.baslik}"></span><input name="baslik" maxlength="120" required></label>
+            <div class="iki-sutun">
+                <label><span th:text="#{randevu.kiminle}"></span><select name="tur"><option th:each="t : ${T(com.momiq.model.RandevuTuru).values()}" th:value="${t}" th:text="#{'randevu.' + ${t}}"></option></select></label>
+                <label><span th:text="#{randevu.tarihSaat}"></span><input type="datetime-local" name="tarihSaat" required></label>
+            </div>
+            <label><span th:text="#{randevu.yer}"></span><input name="yer" maxlength="150"></label>
+            <label><span th:text="#{alan.notIstegeBagli}"></span><textarea name="aciklama" maxlength="1000" rows="2"></textarea></label>
+            <label><span th:text="#{randevu.hatirlatma}"></span><select name="hatirlatmaDakika">
+                <option value="" th:text="#{randevu.hatirlatmaYok}"></option><option value="30" th:text="#{randevu.dk30}"></option><option value="60" th:text="#{randevu.saat1}"></option>
+                <option value="180" th:text="#{randevu.saat3}"></option><option value="1440" th:text="#{randevu.gun1}"></option></select>
+                <small><span th:text="#{randevu.hatirlatmaIpucu}"></span> <a href="/bildirimler" th:text="#{bildirim.baslik}"></a></small></label>
+            <div class="dugmeler"><button type="button" class="dugme ikincil" data-kapat th:text="#{genel.vazgec}"></button><button class="dugme" th:text="#{genel.kaydet}"></button></div>
+        </form>
+    </dialog>
+</main>
+</html>

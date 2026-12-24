@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{gelisim.baslik}, ~{::main}, 'gelisim')}">
+<main id="icerik">
+    <h1 class="gizli-metin" th:text="#{gelisim.baslik}"></h1>
+    <div class="hafta-secici">
+        <button type="button" class="yuvarlak" id="onceki" th:aria-label="#{gelisim.onceki}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#geri"/></svg></button>
+        <label><span class="gizli-metin" th:text="#{gelisim.haftaSec}"></span>
+            <select id="hafta"><option th:each="h : ${#numbers.sequence(1, 42)}" th:value="${h}" th:text="#{gelisim.haftaAdi(${h})}"></option></select></label>
+        <button type="button" class="yuvarlak" id="sonraki" th:aria-label="#{gelisim.sonraki}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ileri"/></svg></button>
+    </div>
+    <div id="gelisim" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></div>
+    <p class="bilgi" th:text="#{gelisim.genelBilgi}"></p>
+</main>
+</html>

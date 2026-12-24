@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{liste.baslik}, ~{::main}, 'listeler')}">
+<main id="icerik">
+    <div th:replace="~{parcalar/ortak :: baslik(#{liste.baslik}, #{liste.aciklama})}"></div>
+    <div class="sekmeler" role="tablist" th:aria-label="#{liste.baslik}">
+        <button type="button" role="tab" th:each="t : ${T(com.momiq.model.ListeTuru).values()}" th:data-tur="${t}" th:id="'sekme-' + ${t}" aria-controls="liste-karti" th:text="#{'liste.' + ${t}}"></button>
+    </div>
+    <section class="kart" id="liste-karti" role="tabpanel">
+        <p id="liste-notu"></p>
+        <div class="ilerleme"><progress id="ilerleme" max="1" value="0" aria-labelledby="ilerleme-metni"></progress><span id="ilerleme-metni"></span></div>
+        <div id="maddeler" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></div>
+        <form class="satir-ici form" id="madde-formu"><p class="form-hata" role="alert" hidden></p>
+            <label><span class="gizli-metin" th:text="#{liste.yeniMadde}"></span><input name="metin" maxlength="300" th:placeholder="#{liste.yeniMadde}" required></label>
+            <button class="dugme" th:text="#{genel.ekle}"></button></form>
+    </section>
+</main>
+</html>

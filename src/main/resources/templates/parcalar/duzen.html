@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Bütün sayfaların ortak iskeleti. Sayfalar yalnızca kendi <main> bölümünü yazar. -->
+<html th:fragment="sayfa(baslik, govde, betik)" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FBF5EE">
+    <meta name="csrf" th:content="${_csrf.token}" th:data-baslik="${_csrf.headerName}">
+    <title th:text="${baslik} + ' · ' + ${uygulamaAdi}">Sayfa</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/resimler/simge.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/resimler/simge-192.png">
+    <link rel="stylesheet" href="/css/stil.css">
+    <script type="application/json" id="metinler" th:utext="${metinler}"></script>
+    <script src="/js/ortak.js" defer></script>
+    <script src="/js/bebek-cizimi.js" defer></script>
+    <script th:src="@{'/js/' + ${betik} + '.js'}" th:if="${betik}" defer></script>
+</head>
+<body th:with="girisli=${kullanici != null}, takip=${takipSuruyor == true}"
+      th:classappend="${girisli} ? ((${kullanici.sadeGorunum} ? 'sade ' : '') + (${kullanici.animasyonKapali} ? 'animasyonsuz ' : '') + (${kullanici.buyukYazi} ? 'buyuk-yazi ' : '') + 'girisli') : 'misafir'"
+      th:data-uygulama="${uygulamaAdi}"
+      th:data-birim="${girisli ? kullanici.kiloBirimi : 'KG'}"
+      th:data-bugun="${bugun}"
+      th:data-hafta="${gebelik != null ? gebelik.hafta : ''}"
+      th:data-bildirim="${bildirimlerAcik}">
+
+<a class="atla" href="#icerik" th:text="#{genel.icerigeGec}">İçeriğe geç</a>
+<p class="cevrimdisi-seridi" id="cevrimdisi-seridi" role="status" hidden th:text="#{genel.cevrimdisi}">Çevrimdışısın</p>
+
+<header class="ust-cubuk" th:if="${!girisli}">
+    <a class="marka" href="/"><img src="/resimler/simge.svg" alt="" width="36" height="36"><span th:text="${uygulamaAdi}">Momiq</span></a>
+    <nav class="dil-secimi" th:aria-label="#{genel.dil}">
+        <a href="?dil=tr" lang="tr" th:aria-current="${#locale.language == 'tr'} ? 'true'">Türkçe</a>
+        <a href="?dil=en" lang="en" th:aria-current="${#locale.language == 'en'} ? 'true'">English</a>
+    </nav>
+</header>
+
+<nav class="yan-menu" th:if="${girisli}" th:aria-label="#{genel.menu}">
+    <a class="marka" href="/ana-sayfa"><img src="/resimler/simge.svg" alt="" width="36" height="36"><span th:text="${uygulamaAdi}">Momiq</span></a>
+    <a href="/ana-sayfa" th:aria-current="${betik == 'ana-sayfa'} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ev"/></svg><span th:text="#{menu.anaSayfa}"></span></a>
+    <a href="/gelisim" th:if="${takip}" th:aria-current="${betik == 'gelisim'} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#filiz"/></svg><span th:text="#{menu.gelisim}"></span></a>
+    <a href="/tekme-sayaci" th:if="${takip}" class="yalniz-genis" th:aria-current="${betik != null and #strings.startsWith(betik, 'tekme')} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ayak"/></svg><span th:text="#{menu.tekme}"></span></a>
+    <a href="/kilo" class="yalniz-genis" th:aria-current="${betik != null and #strings.startsWith(betik, 'kilo')} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#terazi"/></svg><span th:text="#{menu.kilo}"></span></a>
+    <a href="/randevular" th:aria-current="${betik == 'randevular'} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#takvim"/></svg><span th:text="#{menu.randevular}"></span></a>
+    <a href="/notlar" class="yalniz-genis" th:aria-current="${betik == 'notlar'} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#not"/></svg><span th:text="#{menu.notlar}"></span></a>
+    <a href="/listeler" class="yalniz-genis" th:aria-current="${betik == 'listeler'} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#liste"/></svg><span th:text="#{menu.listeler}"></span></a>
+    <a href="/asistan" th:aria-current="${betik == 'asistan'} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#sohbet"/></svg><span th:text="#{menu.asistan}"></span></a>
+    <a href="/daha" th:aria-current="${betik == null} ? 'page'"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#daha"/></svg><span th:text="#{menu.daha}"></span></a>
+</nav>
+
+<div class="sayfa">
+    <p class="demo-seridi" th:if="${girisli and kullanici.demo}" role="note">
+        <svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#bilgi"/></svg>
+        <span th:text="#{demo.serit}">Demo modu</span>
+    </p>
+    <main id="icerik" tabindex="-1" th:replace="${govde}"></main>
+    <footer class="alt-bilgi">
+        <p th:text="#{genel.tibbiUyari}">Bu uygulama doktorun veya ebenin yerine geçmez.</p>
+        <a href="/gizlilik" th:text="#{gizlilik.baslik}">Gizlilik</a>
+    </footer>
+</div>
+
+<div class="mesajlar" id="mesajlar" role="status" aria-live="polite"></div>
+
+<dialog class="pencere" id="onay-penceresi" aria-labelledby="onay-metni">
+    <p id="onay-metni"></p>
+    <div class="dugmeler">
+        <button type="button" class="dugme ikincil" th:text="#{genel.vazgec}">Vazgeç</button>
+        <button type="button" class="dugme tehlike"></button>
+    </div>
+</dialog>
+</body>
+</html>

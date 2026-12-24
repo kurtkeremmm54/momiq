@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{menu.daha}, ~{::main}, null)}">
+<main id="icerik" class="dar">
+    <h1 th:text="#{menu.daha}"></h1>
+    <nav class="kart menu-listesi yalniz-dar" th:aria-label="#{daha.takip}">
+        <a href="/tekme-sayaci" th:if="${takipSuruyor}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ayak"/></svg><span th:text="#{menu.tekme}"></span></a>
+        <a href="/kilo"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#terazi"/></svg><span th:text="#{kilo.baslik}"></span></a>
+        <a href="/notlar"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#not"/></svg><span th:text="#{menu.notlar}"></span></a>
+        <a href="/listeler"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#liste"/></svg><span th:text="#{liste.baslik}"></span></a>
+    </nav>
+    <nav class="kart menu-listesi" th:aria-label="#{daha.ayarlar}">
+        <a href="/kurulum"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#filiz"/></svg><span th:text="#{kurulum.baslik}"></span></a>
+        <a href="/gebelik-durumu" th:if="${gebelik != null}"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#kalp"/></svg><span th:text="#{durum.baslik}"></span></a>
+        <a href="/paylasim"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#paylas"/></svg><span th:text="#{paylasim.baslik}"></span></a>
+        <a href="/bildirimler"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#zil"/></svg><span th:text="#{bildirim.baslik}"></span></a>
+        <a href="/ayarlar"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ayar"/></svg><span th:text="#{ayarlar.baslik}"></span></a>
+        <a href="/gizlilik"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#kilit"/></svg><span th:text="#{gizlilik.baslik}"></span></a>
+        <a href="/hesap"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#indir"/></svg><span th:text="#{hesap.baslik}"></span></a>
+    </nav>
+    <form method="post" th:action="@{/cikis}"><button class="dugme ikincil genis"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#cikis"/></svg><span th:text="#{menu.cikis}"></span></button></form>
+</main>
+</html>

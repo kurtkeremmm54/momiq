@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{ayarlar.baslik}, ~{::main}, 'ayarlar')}">
+<main id="icerik" class="dar">
+    <div th:replace="~{parcalar/ortak :: baslik(#{ayarlar.baslik}, null)}"></div>
+    <form class="kart form" id="ayar-formu">
+        <p class="form-hata" role="alert" hidden></p>
+        <label><span th:text="#{genel.dil}"></span><select name="dil"><option value="tr" lang="tr" th:selected="${#locale.language != 'en'}">Türkçe</option><option value="en" lang="en" th:selected="${#locale.language == 'en'}">English</option></select><small th:text="#{ayarlar.dilNotu}"></small></label>
+        <label><span th:text="#{ayarlar.birim}"></span><select name="kiloBirimi"><option value="KG" th:selected="${kullanici.kiloBirimi.name() == 'KG'}" th:text="#{ayarlar.kg}"></option><option value="LB" th:selected="${kullanici.kiloBirimi.name() == 'LB'}" th:text="#{ayarlar.lb}"></option></select></label>
+        <fieldset class="anahtarlar"><legend th:text="#{ayarlar.gorunum}"></legend>
+            <label><span><span th:text="#{ayarlar.sade}"></span><small th:text="#{ayarlar.sadeMetin}"></small></span><input type="checkbox" role="switch" name="sadeGorunum" th:checked="${kullanici.sadeGorunum}"></label>
+            <label><span><span th:text="#{ayarlar.buyuk}"></span><small th:text="#{ayarlar.buyukMetin}"></small></span><input type="checkbox" role="switch" name="buyukYazi" th:checked="${kullanici.buyukYazi}"></label>
+            <label><span><span th:text="#{ayarlar.animasyon}"></span><small th:text="#{ayarlar.animasyonMetin}"></small></span><input type="checkbox" role="switch" name="animasyonKapali" th:checked="${kullanici.animasyonKapali}"></label>
+        </fieldset>
+        <button class="dugme" th:text="#{genel.kaydet}"></button>
+    </form>
+</main>
+</html>

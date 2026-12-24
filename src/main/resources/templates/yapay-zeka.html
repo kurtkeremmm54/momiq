@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{asistan.baslik}, ~{::main}, 'asistan')}">
+<main id="icerik" class="asistan-sayfasi">
+    <div th:replace="~{parcalar/ortak :: baslik(#{asistan.baslik}, #{asistan.aciklama})}"></div>
+    <aside class="uyari" role="note"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#uyari"/></svg>
+        <div><p th:text="#{asistan.acilNot}"></p><div th:replace="~{parcalar/ortak :: acilDugmeler}"></div></div></aside>
+    <section class="kart lavanta" id="onay-karti" th:if="${!kullanici.yapayZekaOnayi}">
+        <h2 th:text="#{asistan.onayBaslik}"></h2>
+        <p th:text="#{asistan.onayMetin}"></p>
+        <p th:if="${yapayZekaBagli}" th:text="#{asistan.onayBagli}"></p>
+        <button type="button" class="dugme" id="onayla" th:text="#{asistan.onayla}"></button>
+    </section>
+    <p class="bilgi" th:if="${!yapayZekaBagli}" th:text="#{asistan.bagliDegil}"></p>
+    <div class="sohbet" id="sohbet" role="log" aria-live="polite" th:aria-label="#{asistan.sohbet}"></div>
+    <div class="oneriler" id="oneriler" th:if="${takipSuruyor}">
+        <button type="button" th:each="i : ${#numbers.sequence(1, 4)}" th:text="#{'asistan.oneri' + ${i}}"></button>
+    </div>
+    <form class="satir-ici form soru-formu" id="soru-formu"><p class="form-hata" role="alert" hidden></p>
+        <label><span class="gizli-metin" th:text="#{asistan.soru}"></span><textarea name="soru" rows="2" maxlength="500" th:placeholder="#{asistan.soru}" required></textarea></label>
+        <button class="dugme" th:text="#{asistan.sor}"></button></form>
+    <p><small th:text="#{asistan.saklanmaz}"></small>
+       <button type="button" class="baglanti" id="onayi-geri-al" th:if="${kullanici.yapayZekaOnayi}" th:text="#{asistan.kapat}"></button></p>
+</main>
+</html>

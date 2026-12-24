@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{durum.baslik}, ~{::main}, 'gebelik-durumu')}">
+<main id="icerik" class="dar">
+    <div th:replace="~{parcalar/ortak :: baslik(#{durum.baslik}, #{durum.aciklama})}"></div>
+    <form class="kart form" id="durum-formu">
+        <p class="form-hata" role="alert" hidden></p>
+        <fieldset class="secenekler dikey"><legend class="gizli-metin" th:text="#{durum.baslik}"></legend>
+            <label th:each="d : ${T(com.momiq.model.GebelikDurumu).values()}"><input type="radio" name="durum" th:value="${d}" th:checked="${d == gebelik.durum}"><span><strong th:text="#{'durum.' + ${d}}"></strong><small th:text="#{'durum.aciklama.' + ${d}}"></small></span></label>
+        </fieldset>
+        <p class="bilgi" th:text="#{durum.neOlur}"></p>
+        <button class="dugme" th:text="#{genel.kaydet}"></button>
+    </form>
+    <section class="kart lavanta"><h2 th:text="#{durum.verilerin}"></h2><p th:text="#{durum.verilerinMetin}"></p>
+        <a class="dugme ikincil" href="/hesap" th:text="#{hesap.baslik}"></a></section>
+    <section class="kart"><h2 th:text="#{durum.destek}"></h2><p th:text="#{durum.destekMetin}"></p><div th:replace="~{parcalar/ortak :: acilDugmeler}"></div></section>
+</main>
+</html>

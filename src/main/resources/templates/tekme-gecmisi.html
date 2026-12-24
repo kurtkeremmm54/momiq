@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{tekme.gecmis}, ~{::main}, 'tekme-gecmisi')}">
+<main id="icerik">
+    <div th:replace="~{parcalar/ortak :: baslik(#{tekme.gecmis}, #{tekme.gecmisAciklama})}"></div>
+    <aside th:if="${takipSuruyor}" th:replace="~{parcalar/ortak :: hareketUyarisi}"></aside>
+    <section class="kart" id="dagilim-karti" hidden>
+        <h2 th:text="#{tekme.dagilim}"></h2>
+        <p th:text="#{tekme.dagilimAciklama}"></p>
+        <div id="dagilim" class="grafik"></div>
+    </section>
+    <section id="oturumlar" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></section>
+</main>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{kilo.grafik}, ~{::main}, 'kilo-grafigi')}">
+<main id="icerik">
+    <div th:replace="~{parcalar/ortak :: baslik(#{kilo.grafik}, #{kilo.grafikAciklama})}"></div>
+    <section class="kart"><div id="grafik" class="grafik"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></div></section>
+    <details class="kart" id="tablo" hidden><summary th:text="#{kilo.tablo}"></summary>
+        <table><thead><tr><th scope="col" th:text="#{alan.tarih}"></th><th scope="col" th:text="#{menu.kilo}"></th></tr></thead><tbody></tbody></table></details>
+    <p class="bilgi" th:text="#{kilo.uzman}"></p>
+    <p><a href="/kilo" class="devam" th:text="#{kilo.baslik}"></a></p>
+</main>
+</html>

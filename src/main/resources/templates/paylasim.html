@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{paylasim.baslik}, ~{::main}, 'paylasim')}">
+<main id="icerik">
+    <div th:replace="~{parcalar/ortak :: baslik(#{paylasim.baslik}, #{paylasim.aciklama})}"></div>
+    <section th:if="${gebelik != null}">
+        <h2 th:text="#{paylasim.verdigim}"></h2>
+        <div id="izinler" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></div>
+        <form class="kart form" id="paylasim-formu">
+            <h3 th:text="#{paylasim.yeni}"></h3>
+            <p class="form-hata" role="alert" hidden></p>
+            <label><span th:text="#{paylasim.etiket}"></span><input name="etiket" maxlength="60" th:placeholder="#{paylasim.etiketOrnek}" required></label>
+            <fieldset class="anahtarlar"><legend th:text="#{paylasim.neler}"></legend>
+                <label><span th:text="#{paylasim.hafta}"></span><input type="checkbox" role="switch" name="haftaPaylas" checked></label>
+                <label><span th:text="#{paylasim.randevu}"></span><input type="checkbox" role="switch" name="randevuPaylas"></label>
+                <label><span th:text="#{paylasim.kilo}"></span><input type="checkbox" role="switch" name="kiloPaylas"></label>
+                <label><span><span th:text="#{paylasim.not}"></span><small th:text="#{paylasim.notUyari}"></small></span><input type="checkbox" role="switch" name="notPaylas"></label>
+            </fieldset>
+            <button class="dugme" th:text="#{paylasim.kodOlustur}"></button>
+        </form>
+    </section>
+    <section>
+        <h2 th:text="#{paylasim.gelen}"></h2>
+        <div id="gelenler" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></div>
+        <form class="kart satir-ici form" id="kod-formu"><p class="form-hata" role="alert" hidden></p>
+            <label><span th:text="#{paylasim.kod}"></span><input name="kod" maxlength="12" autocomplete="off" autocapitalize="characters" required></label>
+            <button class="dugme" th:text="#{paylasim.koduKullan}"></button></form>
+    </section>
+</main>
+</html>

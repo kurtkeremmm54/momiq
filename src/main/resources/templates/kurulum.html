@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{kurulum.baslik}, ~{::main}, 'kurulum')}">
+<main id="icerik" class="dar">
+    <div th:replace="~{parcalar/ortak :: baslik(${gebelik == null} ? #{kurulum.ilk} : #{kurulum.baslik}, #{kurulum.aciklama})}"></div>
+    <form class="kart form" id="kurulum-formu">
+        <p class="form-hata" role="alert" hidden></p>
+        <fieldset class="secenekler">
+            <legend th:text="#{kurulum.hangiTarih}"></legend>
+            <label><input type="radio" name="yontem" value="dogum" checked><span th:text="#{kurulum.dogumTarihi}"></span></label>
+            <label><input type="radio" name="yontem" value="adet"><span th:text="#{kurulum.sonAdet}"></span></label>
+        </fieldset>
+        <label data-yontem="dogum"><span th:text="#{kurulum.dogumTarihi}"></span>
+            <input type="date" name="tahminiDogumTarihi" th:value="${gebelik?.tahminiDogumTarihi}" th:min="${bugun.minusDays(21)}" th:max="${bugun.plusDays(280)}"><small th:text="#{kurulum.dogumIpucu}"></small></label>
+        <label data-yontem="adet" hidden><span th:text="#{kurulum.sonAdet}"></span>
+            <input type="date" name="sonAdetTarihi" th:value="${gebelik?.sonAdetTarihi}" th:min="${bugun.minusDays(301)}" th:max="${bugun}"><small th:text="#{kurulum.adetIpucu}"></small></label>
+        <p class="bilgi" id="onizleme" role="status" hidden></p>
+        <label><span th:text="#{kurulum.telefon}"></span>
+            <input type="tel" name="saglikEkibiTelefonu" maxlength="20" autocomplete="off" th:value="${gebelik?.saglikEkibiTelefonu}"><small th:text="#{kurulum.telefonIpucu}"></small></label>
+        <button class="dugme" th:text="#{genel.kaydet}"></button>
+    </form>
+    <p class="ortala" th:if="${gebelik == null}"><a href="/paylasim" th:text="#{kurulum.yakin}"></a></p>
+    <p class="ortala" th:if="${gebelik != null}"><a href="/gebelik-durumu" th:text="#{durum.baslik}"></a></p>
+</main>
+</html>

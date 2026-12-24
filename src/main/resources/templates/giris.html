@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{giris.baslik}, ~{::main}, null)}">
+<main id="icerik" class="dar">
+    <h1 th:text="#{giris.karsilama}"></h1>
+    <form class="kart form" method="post" th:action="@{/giris}">
+        <p class="form-hata" role="alert" th:if="${param.hata}" th:text="#{giris.hata}"></p>
+        <label><span th:text="#{alan.eposta}"></span><input type="email" name="eposta" autocomplete="username" required></label>
+        <label><span th:text="#{alan.sifre}"></span><input type="password" name="sifre" autocomplete="current-password" required></label>
+        <button class="dugme" th:text="#{giris.baslik}"></button>
+    </form>
+    <p class="ortala"><span th:text="#{giris.hesapYok}"></span> <a href="/kayit" th:text="#{kayit.baslik}"></a></p>
+</main>
+</html>

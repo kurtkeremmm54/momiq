@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{bildirim.baslik}, ~{::main}, 'bildirimler')}">
+<main id="icerik" class="dar">
+    <div th:replace="~{parcalar/ortak :: baslik(#{bildirim.baslik}, #{bildirim.aciklama})}"></div>
+    <form class="kart form" id="bildirim-formu">
+        <p class="form-hata" role="alert" hidden></p>
+        <fieldset class="anahtarlar"><legend class="gizli-metin" th:text="#{bildirim.baslik}"></legend>
+            <label class="ana-anahtar"><span th:text="#{bildirim.acik}"></span><input type="checkbox" role="switch" name="bildirimlerAcik"></label>
+            <label><span th:text="#{bildirim.randevu}"></span><input type="checkbox" role="switch" name="randevuHatirlatma"></label>
+            <label><span th:text="#{bildirim.haftalik}"></span><input type="checkbox" role="switch" name="haftalikOzet"></label>
+            <label><span th:text="#{bildirim.gunluk}"></span><input type="checkbox" role="switch" name="gunlukHatirlatma"></label>
+        </fieldset>
+        <label><span th:text="#{bildirim.gunlukSaat}"></span><input type="time" name="gunlukSaat" required></label>
+        <div class="iki-sutun">
+            <label><span th:text="#{bildirim.sessizBaslangic}"></span><input type="time" name="sessizBaslangic" required></label>
+            <label><span th:text="#{bildirim.sessizBitis}"></span><input type="time" name="sessizBitis" required></label>
+        </div>
+        <label><span th:text="#{bildirim.sustur}"></span><select name="susturSaat">
+            <option value="" th:text="#{bildirim.susturAyni}"></option><option value="8" th:text="#{bildirim.sustur8}"></option><option value="24" th:text="#{bildirim.sustur24}"></option>
+            <option value="168" th:text="#{bildirim.sustur168}"></option><option value="0" th:text="#{bildirim.sustur0}"></option></select><small id="susturma-durumu"></small></label>
+        <button class="dugme" th:text="#{genel.kaydet}"></button>
+    </form>
+    <p class="bilgi" th:text="#{bildirim.kilitEkrani}"></p>
+    <p class="bilgi" id="tarayici-izni" role="status"></p>
+</main>
+</html>

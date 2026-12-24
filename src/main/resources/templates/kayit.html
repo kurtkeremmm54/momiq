@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{kayit.baslik}, ~{::main}, 'kayit')}">
+<main id="icerik" class="dar">
+    <h1 th:text="#{kayit.baslik}"></h1>
+    <form class="kart form" id="kayit-formu">
+        <p class="form-hata" role="alert" hidden></p>
+        <label><span th:text="#{alan.ad}"></span><input name="ad" maxlength="60" autocomplete="given-name" required></label>
+        <label><span th:text="#{alan.eposta}"></span><input type="email" name="eposta" maxlength="120" autocomplete="username" required></label>
+        <label><span th:text="#{alan.sifre}"></span><input type="password" name="sifre" minlength="8" maxlength="72" autocomplete="new-password" required aria-describedby="sifre-ipucu"><small id="sifre-ipucu" th:text="#{kayit.sifreIpucu}"></small></label>
+        <label class="onay-kutusu"><input type="checkbox" required><span><span th:text="#{kayit.onay}"></span> <a href="/gizlilik" target="_blank" th:text="#{gizlilik.baslik}"></a></span></label>
+        <button class="dugme" th:text="#{kayit.dugme}"></button>
+    </form>
+    <p class="ortala"><span th:text="#{kayit.hesapVar}"></span> <a href="/giris" th:text="#{giris.baslik}"></a></p>
+</main>
+</html>

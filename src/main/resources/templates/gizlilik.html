@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{gizlilik.baslik}, ~{::main}, null)}">
+<main id="icerik" class="metin-sayfasi">
+    <div th:replace="~{parcalar/ortak :: baslik(#{gizlilik.baslik}, #{gizlilik.aciklama})}"></div>
+    <section class="kart">
+        <h2 th:text="#{gizlilik.neler}"></h2>
+        <table><thead><tr><th scope="col" th:text="#{gizlilik.veri}"></th><th scope="col" th:text="#{gizlilik.amac}"></th></tr></thead><tbody>
+            <tr th:each="i : ${#numbers.sequence(1, 6)}"><td th:text="#{'gizlilik.veri' + ${i}}"></td><td th:text="#{'gizlilik.amac' + ${i}}"></td></tr></tbody></table>
+        <p th:text="#{gizlilik.reklam}"></p>
+    </section>
+    <section class="kart"><h2 th:text="#{gizlilik.sure}"></h2><p th:text="#{gizlilik.sureMetin}"></p></section>
+    <section class="kart"><h2 th:text="#{gizlilik.koruma}"></h2><ul><li th:each="i : ${#numbers.sequence(1, 5)}" th:text="#{'gizlilik.koruma' + ${i}}"></li></ul></section>
+    <section class="kart"><h2 th:text="#{gizlilik.asistan}"></h2><p th:text="#{gizlilik.asistanMetin}"></p><p th:text="${yapayZekaBagli} ? #{asistan.onayBagli} : #{asistan.bagliDegil}"></p></section>
+    <section class="kart"><h2 th:text="#{gizlilik.haklar}"></h2><p th:text="#{gizlilik.haklarMetin}"></p>
+        <div class="dugmeler" th:if="${kullanici != null}"><a class="dugme" href="/hesap" th:text="#{hesap.baslik}"></a><a class="dugme ikincil" href="/paylasim" th:text="#{paylasim.baslik}"></a></div></section>
+    <section class="kart"><h2 th:text="#{gizlilik.icerik}"></h2><p th:text="#{gizlilik.icerikMetin}"></p></section>
+</main>
+</html>

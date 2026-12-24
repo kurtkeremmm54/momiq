@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{karsilama.baslik}, ~{::main}, 'karsilama')}">
+<main id="icerik" class="karsilama">
+    <section class="karsilama-giris">
+        <div>
+            <h1 th:text="#{karsilama.slogan}"></h1>
+            <p class="buyuk" th:text="#{karsilama.metin}"></p>
+            <p class="bilgi" th:if="${param.cikis}" role="status" th:text="#{giris.cikisYapildi}"></p>
+            <p class="form-hata" id="hata" role="alert" hidden></p>
+            <div class="dugmeler">
+                <a class="dugme" href="/kayit" th:text="#{karsilama.basla}"></a>
+                <a class="dugme ikincil" href="/giris" th:text="#{giris.baslik}"></a>
+            </div>
+            <p><button type="button" class="baglanti" id="demo" th:text="#{karsilama.demo}"></button>
+               <br><small th:text="#{karsilama.demoAciklama}"></small></p>
+        </div>
+        <div class="halka" data-cizim-hafta="24" aria-hidden="true"></div>
+    </section>
+    <section class="uc-sutun">
+        <article><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#filiz"/></svg><h2 th:text="#{karsilama.ozellik1}"></h2><p th:text="#{karsilama.ozellik1Metin}"></p></article>
+        <article><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#takvim"/></svg><h2 th:text="#{karsilama.ozellik2}"></h2><p th:text="#{karsilama.ozellik2Metin}"></p></article>
+        <article><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#kilit"/></svg><h2 th:text="#{karsilama.ozellik3}"></h2><p th:text="#{karsilama.ozellik3Metin}"></p></article>
+    </section>
+</main>
+</html>

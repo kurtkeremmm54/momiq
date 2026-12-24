@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{hataSayfasi.baslik}">Bir sorun oluştu</title>
+    <link rel="stylesheet" href="/css/stil.css">
+</head>
+<body class="misafir">
+<main class="dar ortala bos-durum">
+    <h1 th:text="${status == 404} ? #{hataSayfasi.yok} : #{hataSayfasi.baslik}">Bir sorun oluştu</h1>
+    <p class="buyuk" th:text="${status == 404} ? #{hataSayfasi.yokMetin} : #{hataSayfasi.metin}"></p>
+    <a class="dugme" href="/" th:text="#{hataSayfasi.don}">Ana sayfaya dön</a>
+</main>
+</body>
+</html>

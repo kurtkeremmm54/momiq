@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{hesap.baslik}, ~{::main}, 'hesap')}">
+<main id="icerik" class="dar">
+    <div th:replace="~{parcalar/ortak :: baslik(#{hesap.baslik}, #{hesap.aciklama})}"></div>
+    <section class="kart adacayi"><h2 th:text="#{hesap.disaAktar}"></h2><p th:text="#{hesap.disaAktarMetin}"></p>
+        <a class="dugme" href="/api/hesap/disa-aktar" download="verilerim.json"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#indir"/></svg><span th:text="#{hesap.indir}"></span></a></section>
+    <form class="kart form" data-silme="/api/hesap/kayitlari-sil" data-sonra="/kurulum">
+        <h2 th:text="#{hesap.kayitSil}"></h2><p th:text="#{hesap.kayitSilMetin}"></p>
+        <p class="form-hata" role="alert" hidden></p>
+        <label th:unless="${kullanici.demo}"><span th:text="#{hesap.sifreOnay}"></span><input type="password" name="sifre" autocomplete="current-password" required></label>
+        <button class="dugme tehlike" th:text="#{hesap.kayitSil}"></button></form>
+    <form class="kart form" data-silme="/api/hesap/hesabi-sil" data-sonra="/">
+        <h2 th:text="#{hesap.hesapSil}"></h2><p th:text="#{hesap.hesapSilMetin}"></p>
+        <p class="form-hata" role="alert" hidden></p>
+        <label th:unless="${kullanici.demo}"><span th:text="#{hesap.sifreOnay}"></span><input type="password" name="sifre" autocomplete="current-password" required></label>
+        <button class="dugme tehlike" th:text="#{hesap.hesapSil}"></button></form>
+</main>
+</html>

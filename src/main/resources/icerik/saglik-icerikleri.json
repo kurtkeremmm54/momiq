@@ -1,0 +1,263 @@
+[
+  {
+    "baslik": "Bebeğin hareketleri",
+    "metin": "Bebeğin hareketleri çoğunlukla 16-24. haftalar arasında hissedilmeye başlar; ilk gebelikte 20. haftayı geçebilir. Önce hafif bir kıpırtı, sonra tekme ve dönme gibi hissedilir. 24. haftaya kadar hiç hareket hissetmediysen sağlık ekibine haber ver.\n\nHer gün hissetmen gereken belirli bir hareket sayısı yoktur. Önemli olan bebeğinin kendi düzenini tanımandır. Hareketler azalırsa, durursa veya her zamanki düzen değişirse ertesi günü beklemeden, gece bile olsa hemen sağlık ekibini ara.",
+    "anahtarKelimeler": "hareket,tekme,kipir,oynama,movement,kick",
+    "kaynakAdi": "NHS, Your baby's movements (8 Temmuz 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Gebelikte tehlike işaretleri",
+    "metin": "Şu durumlardan biri olursa beklemeden sağlık ekibine başvur: vajinal kanama, su gelmesi, şiddetli baş ağrısı, görmede bulanıklık, ateş, karın ağrısı, nefes darlığı veya sık nefes alma, yüzde, ellerde ve bacaklarda şişme, bebek hareketlerinde azalma, şiddetli bulantı ve kusma, nöbet geçirme, günlük işleri yapamayacak kadar kötü hissetme, nedeni açıklanamayan cilt kaşıntısı.\n\nDurum acilse veya kendin gidemeyecek hâldeysen 112'yi ara.",
+    "anahtarKelimeler": "tehlike,acil,riskli,ne zaman doktor,ne zaman hastane,uyari isaret,warning,danger",
+    "kaynakAdi": "T.C. Sağlık Bakanlığı, Doğum Öncesi Bakım Yönetim Rehberi (2018)",
+    "kaynakAdresi": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/TUR-MN-21-01-GUIDELINE-2018-tur-Antenatal-Care-Management-Guidelines.pdf",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Bulantı ve kusma",
+    "metin": "Bulantı ve kusma gebeliğin ilk aylarında çok yaygındır ve günün her saatinde olabilir. Çoğu kişide 16-20. haftalara doğru hafifler.\n\nDinlenmek, az ve sık yemek, sade ve yağı az yiyecekler seçmek, rahatsız eden kokulardan uzak durmak ve suyu yudum yudum içmek yardımcı olabilir.\n\n24 saat boyunca hiçbir şeyi içinde tutamıyorsan, 8 saatten uzun süre idrar yapmadıysan veya idrarın çok koyuysa, ayağa kalkınca bayılacak gibi oluyorsan, ateşin, karın ağrın veya kilo kaybın varsa sağlık ekibini ara.",
+    "anahtarKelimeler": "bulanti,mide bulan,kusma,kusuyor,midem bulan,nausea,vomit,morning sick",
+    "kaynakAdi": "NHS, Vomiting and morning sickness (17 Nisan 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Mide yanması ve hazımsızlık",
+    "metin": "Mide yanması gebelikte yaygındır; hormonlar ve büyüyen bebeğin mideye baskısı neden olabilir.\n\nAz ve sık yemek, yemekte ve hemen sonrasında dik oturmak, yatmadan önceki 3 saatte yememek, baş ve omuzları yükselterek veya sol yana yatmak rahatlatabilir. Kafeinli içecekleri, baharatlı ve yağlı yiyecekleri azaltmak da işe yarayabilir.\n\nBunlar yetmezse sana uygun seçenekleri doktorun, eben veya eczacınla konuş.",
+    "anahtarKelimeler": "mide yan,midem yan,yanma,reflu,hazimsiz,eksime,heartburn,indigestion",
+    "kaynakAdi": "NHS, Indigestion and heartburn in pregnancy (14 Kasım 2023)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/indigestion-and-heartburn/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Bel ve sırt ağrısı",
+    "metin": "Bel ağrısı gebelikte çok yaygındır; bağların yumuşayıp esnemesi bel ve leğen eklemlerine yük bindirir.\n\nYerden bir şey alırken dizlerini bükmek, ağır kaldırmamak, düz ayakkabı giymek, otururken sırtını desteklemek, dinlenmek, masaj veya ılık duş yardımcı olabilir.\n\nİkinci veya üçüncü trimesterde başlayan bel ağrısında, ateş, kanama veya idrar yaparken yanma eşlik ediyorsa sağlık ekibini gecikmeden ara. Bacaklarında ya da kalça bölgende his kaybı olursa 112'yi ara.",
+    "anahtarKelimeler": "bel agri,belim,sirt agri,sirtim,back pain,backache",
+    "kaynakAdi": "NHS, Back pain in pregnancy (10 Ocak 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/back-pain/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Yorgunluk ve uyku",
+    "metin": "Özellikle ilk 12 haftada yorgun, hatta bitkin hissetmek yaygındır. Mümkün olduğunca dinlen ve sana sunulan yardımı kabul et.\n\nUyumak için en güvenli pozisyon sağ ya da sol yana yatmaktır. 28. haftadan sonra sırtüstü uykuya dalmak ölü doğum riskinin artmasıyla ilişkilendirildiği için yan yatman önerilir. Gece sırtüstü uyanırsan endişelenme, yan dönüp uyumaya devam et. Karnının altına ve dizlerinin arasına yastık koyabilirsin.\n\nUykusuzluğa umutsuzluk veya hiçbir şeyden keyif alamama eşlik ediyorsa doktorunla ya da ebenle konuş.",
+    "anahtarKelimeler": "yorgun,uyku,uyuyam,uyuma,uyur,yatis,yatmak,yatma,uykusuz,bitkin,halsiz,ruya,sleep,tired,insomnia",
+    "kaynakAdi": "NHS, Tiredness and sleep problems in pregnancy (11 Mart 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Ayak ve ellerde şişlik",
+    "metin": "Bacaklarda, ayak bileklerinde ve parmaklarda yavaş yavaş oluşan şişlik gebelikte yaygındır; vücut her zamankinden fazla su tutar. Gün sonunda ve ileri haftalarda artabilir.\n\nUzun süre ayakta kalmamak, rahat ayakkabı giymek, ayakları yükselterek dinlenmek ve kısa yürüyüşler yardımcı olabilir.\n\nYüzde, ellerde veya ayaklarda aniden artan şişlik, çok kötü baş ağrısı, görme sorunu ya da kaburgaların hemen altında şiddetli ağrı preeklampsi belirtisi olabilir. Böyle bir durumda hemen sağlık ekibini ara.",
+    "anahtarKelimeler": "sislik,sisti,sisme,sisiyor,odem,swell,swollen",
+    "kaynakAdi": "NHS, Swollen ankles, feet and fingers in pregnancy (19 Nisan 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/swollen-ankles-feet-and-fingers/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Baş ağrısı",
+    "metin": "Baş ağrısı gebeliğin ilk aylarında yaygın olabilir ve genellikle ilerleyen haftalarda azalır. Yeterince su içmek, uyumak ve dinlenmek yardımcı olabilir. Ağrı kesici kullanmadan önce doktoruna, ebene veya eczacına danış.\n\nBaş ağrısı bazen preeklampsi belirtisi olabilir. Ağrı şiddetliyse ya da görme sorunu, kaburga altında ağrı, kusma veya ani şişlik eşlik ediyorsa hemen sağlık ekibini ara.",
+    "anahtarKelimeler": "bas agri,basim agri,migren,headache",
+    "kaynakAdi": "NHS, Headaches in pregnancy (2 Nisan 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/headaches/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Karın ağrısı ve kasılmalar",
+    "metin": "Hafif olan ve dinlenince, pozisyon değiştirince veya gaz çıkarınca geçen karın ağrıları gebelikte sık görülür; bağların gerilmesi, kabızlık ya da gaz neden olabilir.\n\nAğrıya kanama, düzenli sıkışma, bel ağrısı, alışılmadık akıntı veya sıvı gelmesi, idrarda yanma eşlik ediyorsa ya da ağrı şiddetliyse veya 30-60 dakika dinlenince geçmiyorsa hemen sağlık ekibini ara. 37. haftadan önce düzenli sıkışmalar erken doğum belirtisi olabilir.",
+    "anahtarKelimeler": "karin agri,karnim,kramp,kasilma,kasik,sancilan,stomach pain,cramp",
+    "kaynakAdi": "NHS, Stomach pain in pregnancy (18 Kasım 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/common-symptoms/stomach-pain/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Gebelikte egzersiz",
+    "metin": "Gebelikte hareketli kalmak uykuya, ruh hâline ve doğuma hazırlığa yardımcı olabilir. Genel öneri haftada toplam 150 dakika orta tempolu harekettir; yürüyüş, yüzme ve yoga buna örnektir. Yeni başlıyorsan günde 10 dakikayla başlayabilirsin.\n\nEgzersiz sırasında konuşabiliyor olmalısın. Su iç, aşırı ısınma ve rahatsız hissedersen dur. Düşme veya karnına darbe riski olan sporlardan ve tüplü dalıştan kaçın. İleri haftalarda birkaç dakikadan uzun süre sırtüstü yatılan hareketleri yapma.\n\nBilinen bir sağlık sorunun varsa başlamadan önce sağlık ekibine danış.",
+    "anahtarKelimeler": "egzersiz,spor,yuruyus,yuzme,yuzebil,yoga,pilates,kosu,exercise,sport,walk,swim",
+    "kaynakAdi": "NHS, Exercise in pregnancy (9 Kasım 2023)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/keeping-well/exercise/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Peynir ve süt ürünleri",
+    "metin": "Pastörize süt, yoğurt, tereyağı ve sert peynirler gebelikte yenebilir. Pastörize sütten yapılmış beyaz (feta), lor/ricotta, mozzarella, krem peynir ve hellim de güvenli kabul edilir.\n\nPastörize edilmemiş (çiğ) süt ve ondan yapılan yumuşak ürünlerden kaçın. Dışı beyaz küflü (brie, camembert) ve mavi küflü yumuşak peynirler ancak iyice, buharı çıkana kadar pişirilirse yenmelidir. Neden: listeria bakterisi taşıyabilirler.\n\nPaketin üzerinde 'pastörize' yazdığını kontrol et.",
+    "anahtarKelimeler": "peynir,sut,yogurt,kefir,pastorize,cig sut,cheese,milk,dairy",
+    "kaynakAdi": "NHS, Foods to avoid in pregnancy (15 Haziran 2026)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Kaçınılacak ve dikkat edilecek besinler",
+    "metin": "Yiyeceklerin çoğu gebelikte güvenlidir; bazılarında dikkat gerekir.\n\nKaçın: çiğ veya az pişmiş et, karaciğer ve karaciğer ürünleri, av etleri, pastörize edilmemiş süt ve süt ürünleri.\n\nDikkat et: sucuk ve salam gibi işlenmiş kür etleri iyice pişir; etin içinde pembelik kalmasın. Yumurtayı iyi pişmiş ye. Paketli hazır sandviç ve salataları soğukta sakla, son kullanma tarihini geçirme.\n\nEmin olmadığın bir besini doktoruna, ebene veya diyetisyene sorabilirsin.",
+    "anahtarKelimeler": "yemek,yiyecek,yiyebil,beslen,besin,yemem,yenir,et ye,et yi,sucuk,salam,sushi,yumurta,ciger,gida,food,eat,diet",
+    "kaynakAdi": "NHS, Foods to avoid in pregnancy (15 Haziran 2026)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Kahve, çay ve kafein",
+    "metin": "Gebelikte kahve, çay ve kafein içeren diğer içecekleri azaltman önerilir. Akşam saatlerinde kafein uykuya dalmayı da zorlaştırabilir. Sana uygun miktarı doktorun veya ebenle konuş.",
+    "anahtarKelimeler": "kahve,cay,kafein,kola,coffee,tea,caffeine",
+    "kaynakAdi": "NHS, Best Start in Life – Week 20",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-20/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Alkol",
+    "metin": "Gebeyken veya gebelik planlarken alkol kullanılmaması önerilir. Alkol plasentadan bebeğe geçer; düşük, erken doğum ve bebekte kalıcı gelişim sorunları riskini artırır.\n\nGebe olduğunu öğrenmeden önce içtiysen bundan sonra bırakman önemlidir; bu durumda bebeğin etkilenme olasılığı genellikle düşüktür. Endişen varsa ya da bırakmakta zorlanıyorsan doktorunla veya ebenle konuş; seni yargılamadan yardımcı olurlar.",
+    "anahtarKelimeler": "alkol,sarap,bira,icki,alcohol,wine,beer",
+    "kaynakAdi": "NHS, Drinking alcohol while pregnant (13 Mart 2023)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/keeping-well/drinking-alcohol-while-pregnant/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Sigara",
+    "metin": "Sigarayı bırakmak için hiçbir zaman geç değildir; gebeliğin son haftalarında bırakmak bile sana ve bebeğine yarar sağlar. Sigara bebeğe giden oksijeni azaltır, erken doğum ve düşük doğum ağırlığı riskini artırır. Çevrendeki sigara dumanı da zararlıdır.\n\nBırakmak zor olabilir. Doktorundan destek isteyebilir, ALO 171 Sigara Bırakma Danışma Hattı'nı arayabilirsin.",
+    "anahtarKelimeler": "sigara,tutun,nikotin,smok",
+    "kaynakAdi": "NHS, Stop smoking in pregnancy (10 Ocak 2023)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/keeping-well/stop-smoking/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Folik asit, D vitamini ve demir",
+    "metin": "Folik asit bebeğin sinir sistemi için önemlidir ve gebeliğin ilk 12 haftasında önerilir. Türkiye'de sağlık ekipleri uygun gebelere D vitamini ve demir desteği de başlar.\n\nHangi desteği ne kadar ve ne süreyle kullanacağın kan değerlerine ve sağlık geçmişine göre değişir. Bu yüzden kendi başına başlama veya bırakma; doktoruna ya da ebene danış.",
+    "anahtarKelimeler": "vitamin,folik,demir,takviye,supplement,folic,iron",
+    "kaynakAdi": "T.C. Sağlık Bakanlığı, Doğum Öncesi Bakım Yönetim Rehberi (2018)",
+    "kaynakAdresi": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/TUR-MN-21-01-GUIDELINE-2018-tur-Antenatal-Care-Management-Guidelines.pdf",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Doğumun başladığını gösteren işaretler",
+    "metin": "Doğumun yaklaştığını gösterebilecek işaretler: düzenli kasılmalar, sümüksü ve pembe bir akıntı (nişan), bel ağrısı, tuvalete gitme isteği ve suyun gelmesi.\n\nKasılmalar 5 dakikada bir veya daha sık geliyorsa doğum ekibini ara. Suyun gelirse, kanaman olursa, bebek her zamankinden az hareket ederse veya 37. haftadan önce doğumun başladığını düşünüyorsan hemen ara. Güçlü bir ıkınma isteği varsa ve bebek geliyor gibi hissediyorsan 112'yi ara.\n\nGebeliğin sonlarında düzensiz, sıklaşmayan ve genellikle ağrısız sıkışmalar (Braxton Hicks) olabilir. Emin değilsen arayıp sor.",
+    "anahtarKelimeler": "dogum basla,dogumun basla,dogum belirti,nisan gel,braxton,dogum isaret,labour,labor",
+    "kaynakAdi": "NHS, Signs that labour has begun (9 Kasım 2023)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Hastane çantası",
+    "metin": "Çantanı tahmini tarihten en az 3 hafta önce hazırlaman önerilir.\n\nSenin için: gebelik dosyan ve doğum planın, rahat kıyafetler, sabahlık ve terlik, iç çamaşırı, ped, kişisel bakım eşyaları, atıştırmalık ve su, telefon ve şarj aleti, kullandığın ilaçlar.\n\nBebeğin için: tulum ve zıbın, şapka, çorap, bebek bezi, pamuk veya mendil, battaniye ve dönüş yolu için araç koltuğu.\n\nUygulamadaki 'Hastane çantası' listesini kendine göre düzenleyebilirsin.",
+    "anahtarKelimeler": "canta,hastaneye ne,bavul,hospital bag,pack",
+    "kaynakAdi": "NHS, Best Start in Life – Hospital bag checklist",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/hospital-bag-checklist/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Doğum planı",
+    "metin": "Doğum planı, doğum sırasında neleri tercih ettiğini sağlık ekibine anlatmanın bir yoludur: yanında kimin olacağı, hareket etmek isteyip istemediğin, ağrıyla baş etme tercihlerin, ten tene temas, bebeği nasıl beslemek istediğin ve sezaryen gerekirse isteklerin gibi.\n\nDoğum her zaman planlandığı gibi ilerlemeyebilir. Planını ebenle veya doktorunla konuş; esnek bırakman kararları kolaylaştırır.",
+    "anahtarKelimeler": "dogum plani,dogum tercih,sezaryen,normal dogum,vajinal dogum,epidural,birth plan,caesarean,c-section",
+    "kaynakAdi": "NHS, Best Start in Life – What to include in your birth plan",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/what-to-include-in-your-birth-plan/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Gebelikte ruh sağlığı",
+    "metin": "Gebelik stresli bir dönem olabilir; bazı kişiler ilk kez gebelikte kaygı veya depresyon yaşar. Bu senin suçun değil ve destek alabilirsin.\n\nDuygularını güvendiğin biriyle paylaşmak, sana iyi gelen bir şeye düzenli zaman ayırmak, hareketli kalmak ve dengeli beslenmek yardımcı olabilir. Nasıl hissettiğini doktoruna veya ebene açıkça anlat; konuşma terapisi gibi seçenekler var.\n\nDüzenli kullandığın bir ilaç varsa doktorunla konuşmadan bırakma. Kendine zarar verme düşüncen olursa hemen 112'yi ara.",
+    "anahtarKelimeler": "ruh,kaygi,endise,depres,stres,uzgun,mutsuz,agliyor,aglama,korku,korkuyor,panik,yalniz,anxi,anxious,depress,stress",
+    "kaynakAdi": "NHS, Mental health in pregnancy (11 Mart 2026)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/mental-health-in-pregnancy-and-after-the-birth/mental-health/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Tahmini doğum tarihi",
+    "metin": "Tahmini doğum tarihi, son adetin ilk gününden 280 gün (40 hafta) sonrasıdır. Gebelik çoğunlukla 37 ile 42 hafta arasında sürer; bebeklerin yalnızca küçük bir bölümü tam o gün doğar.\n\nAdet döngün düzensizse veya son adet tarihini bilmiyorsan ilk aylardaki ultrason daha doğru bir tahmin verebilir. Doktorun farklı bir tarih belirlerse onu uygulamadaki 'Gebelik bilgileri' ekranından güncelleyebilirsin.",
+    "anahtarKelimeler": "dogum tarih,tahmini dogum,hesaplan,ne zaman dogacak,ne zaman doguracag,kac hafta,due date",
+    "kaynakAdi": "NHS, Due date calculator (21 Ağustos 2024)",
+    "kaynakAdresi": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Doğum öncesi izlemler",
+    "metin": "Sağlık Bakanlığı rehberinde gebelik boyunca en az dört izlem yer alır: ilk izlem gebeliğin başında, ikinci izlem 18-24. haftalarda, üçüncü izlem 24-28. haftalarda, dördüncü izlem 36-38. haftalarda yapılır. İzlemlerde tansiyon, kilo, bebeğin büyümesi ve kalp atışı değerlendirilir, soruların yanıtlanır.\n\nSağlık durumuna göre doktorun daha sık kontrol önerebilir.",
+    "anahtarKelimeler": "izlem,kontrol,kac kez doktor,muayene,randevu,antenatal,check-up,appointment",
+    "kaynakAdi": "T.C. Sağlık Bakanlığı, Doğum Öncesi Bakım Yönetim Rehberi (2018)",
+    "kaynakAdresi": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/TUR-MN-21-01-GUIDELINE-2018-tur-Antenatal-Care-Management-Guidelines.pdf",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Cilt çatlakları",
+    "metin": "Çatlaklar gebelikte sık görülür; karın, üst bacak ve göğüslerde çizgiler hâlinde belirir. Zararsızdır ve doğumdan sonra genellikle soluklaşır.",
+    "anahtarKelimeler": "catlak,stretch mark",
+    "kaynakAdi": "NHS, Best Start in Life – Week 22",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-22/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Bacak krampları",
+    "metin": "Özellikle geceleri baldıra giren kramplar gebelikte yaygındır. Kramp girince kası ovmak ya da ayak parmaklarını kendine doğru çekmek rahatlatabilir. Gün içinde hareket etmek ve ayak bileği egzersizleri krampları azaltmaya yardımcı olabilir. Sık tekrarlıyorsa sağlık ekibine söyle.",
+    "anahtarKelimeler": "bacak kramp,baldir,kramp gir,leg cramp",
+    "kaynakAdi": "NHS, Best Start in Life – Week 20 ve 26",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-26/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Şişkinlik ve kabızlık",
+    "metin": "Büyüyen bebeğin baskısı ve progesteron hormonu sindirimi yavaşlatabilir; şişkinlik ve kabızlık bu yüzden sık görülür. Bol su içmek, tam buğday ekmeği gibi lifli besinleri seçmek ve taze sebze meyve yemek yardımcı olabilir. Geçmiyorsa sağlık ekibine danış.",
+    "anahtarKelimeler": "kabiz,siskin,gaz,constipat,bloat",
+    "kaynakAdi": "NHS, Best Start in Life – Week 27",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Bebek beni duyabilir mi?",
+    "metin": "Bebekler yaklaşık 15. haftadan itibaren sesleri duymaya başlar: önce kalp atışını ve sindirim seslerini. 21. haftaya doğru dışarıdaki konuşmaları da duyabilir. Onunla konuşabilir veya ona şarkı söyleyebilirsin.",
+    "anahtarKelimeler": "duyar,duyuyor,duyabil,muzik,konusmak,sarki,sesimi,hear me,hear my,music",
+    "kaynakAdi": "NHS, Best Start in Life – Week 15 ve 21",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-15/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Cilt kaşıntısı",
+    "metin": "Karnındaki derinin gerilmesi hafif kaşıntı yapabilir. Kokusuz nemlendirici, bol pamuklu kıyafetler ve ılık-serin duş rahatlatabilir.\n\nKaşıntı şiddetliyse, geceleri artıyorsa veya nedeni belli değilse beklemeden sağlık ekibine başvur; Sağlık Bakanlığı rehberinde nedeni açıklanamayan kaşıntı tehlike işaretleri arasındadır.",
+    "anahtarKelimeler": "kasinti,kasin,itch",
+    "kaynakAdi": "NHS, Best Start in Life – Week 15; T.C. Sağlık Bakanlığı, Doğum Öncesi Bakım Yönetim Rehberi (2018)",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-15/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Gebelikte kilo",
+    "metin": "Gebelikte kilo değişimi kişiden kişiye çok farklıdır. Sana uygun aralık, gebelik öncesi boy ve kilona ve sağlık durumuna göre belirlenir; bu yüzden genel bir sayı vermek doğru olmaz. Sağlık ekibin izlemlerde kilonu değerlendirir ve gerekirse diyetisyene yönlendirir.\n\nKilo günlüğündeki kayıtlarını randevuna götürüp birlikte bakabilirsiniz.",
+    "anahtarKelimeler": "kilo,zayif,weight",
+    "kaynakAdi": "T.C. Sağlık Bakanlığı, Doğum Öncesi Bakım Yönetim Rehberi (2018)",
+    "kaynakAdresi": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/TUR-MN-21-01-GUIDELINE-2018-tur-Antenatal-Care-Management-Guidelines.pdf",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  },
+  {
+    "baslik": "Cinsellik",
+    "metin": "Doktorun veya eben aksini söylemediyse gebelikte cinsel ilişki güvenli kabul edilir. İsteğin artması da azalması da olabilir; ikisi de yaygındır. Ağrı veya kanama olursa ya da suyun geldiyse sağlık ekibini ara.",
+    "anahtarKelimeler": "cinsel,seks,iliskiye,sex",
+    "kaynakAdi": "NHS, Best Start in Life – Week 13",
+    "kaynakAdresi": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-13/",
+    "inceleyenUzmanRolu": null,
+    "sonGozdenGecirme": "2026-12-23"
+  }
+]

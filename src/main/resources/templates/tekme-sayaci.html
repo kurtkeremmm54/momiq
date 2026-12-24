@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{tekme.baslik}, ~{::main}, 'tekme-sayaci')}">
+<main id="icerik">
+    <div th:replace="~{parcalar/ortak :: baslik(#{tekme.baslik}, #{tekme.aciklama})}"></div>
+    <aside th:replace="~{parcalar/ortak :: hareketUyarisi}"></aside>
+    <section class="kart sayac" id="sayac">
+        <div th:replace="~{parcalar/ortak :: yukleniyor}"></div>
+        <div id="sayac-bos" hidden>
+            <p class="buyuk" th:text="#{tekme.hazir}"></p>
+            <button type="button" class="dugme genis" id="baslat" th:text="#{tekme.baslat}"></button>
+        </div>
+        <div id="sayac-suruyor" hidden>
+            <p class="sure" id="sure" role="timer" aria-live="off">00:00</p>
+            <p><strong id="toplam">0</strong> <span th:text="#{tekme.hareket}"></span></p>
+            <div class="hareket-dugmeleri">
+                <button type="button" data-tur="TEKME"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#ayak"/></svg><span th:text="#{hareket.TEKME}"></span><b>0</b></button>
+                <button type="button" data-tur="KIPIRTI"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#dalga"/></svg><span th:text="#{hareket.KIPIRTI}"></span><b>0</b></button>
+                <button type="button" data-tur="DONME"><svg class="simge" aria-hidden="true"><use href="/resimler/simgeler.svg#donus"/></svg><span th:text="#{hareket.DONME}"></span><b>0</b></button>
+            </div>
+            <div class="dugmeler">
+                <button type="button" class="dugme ikincil" id="geri-al" th:text="#{tekme.geriAl}"></button>
+                <button type="button" class="dugme" id="bitir" th:text="#{tekme.bitir}"></button>
+            </div>
+        </div>
+    </section>
+    <p class="bilgi" th:text="#{tekme.yonlendirme}"></p>
+    <p><a href="/tekme-gecmisi" class="devam" th:text="#{tekme.gecmis}"></a></p>
+</main>
+</html>

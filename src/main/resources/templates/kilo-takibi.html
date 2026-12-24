@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{kilo.baslik}, ~{::main}, 'kilo')}">
+<main id="icerik">
+    <div th:replace="~{parcalar/ortak :: baslik(#{kilo.baslik}, #{kilo.aciklama})}"></div>
+    <form class="kart form" id="kilo-formu">
+        <h2 id="form-baslik" th:text="#{kilo.yeni}"></h2>
+        <p class="form-hata" role="alert" hidden></p>
+        <div class="iki-sutun">
+            <label><span th:text="#{alan.tarih}"></span><input type="date" name="tarih" th:value="${bugun}" th:max="${bugun}" required></label>
+            <label><span th:text="#{menu.kilo} + ' (' + ${#strings.toLowerCase(kullanici.kiloBirimi)} + ')'"></span><input type="number" name="deger" step="0.1" min="25" max="775" inputmode="decimal" required></label>
+        </div>
+        <label><span th:text="#{alan.notIstegeBagli}"></span><input name="aciklama" maxlength="500"></label>
+        <div class="dugmeler"><button class="dugme" th:text="#{genel.kaydet}"></button>
+        <button type="button" class="dugme ikincil" id="vazgec" hidden th:text="#{genel.vazgec}"></button></div>
+        <p><small><span th:text="#{kilo.birimNotu}"></span> <a href="/ayarlar" th:text="#{ayarlar.baslik}"></a></small></p>
+    </form>
+    <p><a href="/kilo-grafigi" class="devam" th:text="#{kilo.grafik}"></a></p>
+    <section id="kilolar" aria-live="polite"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></section>
+    <p class="bilgi" th:text="#{kilo.uzman}"></p>
+</main>
+</html>
