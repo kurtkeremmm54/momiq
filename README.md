@@ -203,3 +203,5 @@ Site, AWS EC2 üzerindeki Ubuntu sunucusunda çalışır. Kodun yolu: bilgisayar
 - `sunucu/kur.sh`: Java, MySQL ve Caddy'yi (HTTPS) kurar, uygulamayı hizmet olarak başlatır.
 - `sunucu/guncelle.sh`: Siteyi GitHub'daki son sürüme getirir. Yeni sürüm açılmazsa eskisine döner.
 - Şifreler GitHub'da değil, yalnızca sunucudaki `/etc/momiq.env` dosyasındadır.
+
+Bu proje ders kapsamında hazırlanmıştır.
