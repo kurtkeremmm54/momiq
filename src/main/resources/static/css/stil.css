@@ -331,6 +331,22 @@ progress::-moz-progress-bar { background: #6F8A66; }
 .yukleniyor i:last-child { width: 60%; }
 @keyframes nabiz { 50% { opacity: .45; } }
 
+/* ---- Premium ve doktor raporu ---- */
+.test-karti { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0; }
+.test-karti dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.siparis-ozeti dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; margin: 0; padding: .75rem 0; border-bottom: 1px solid var(--cizgi); }
+.siparis-ozeti dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.siparis-ozeti .urun { font-weight: 700; }
+.siparis-ozeti .toplam { padding-bottom: 0; border: 0; font: 600 1.3rem var(--baslik); }
+#iyzipay-checkout-form { margin: 1.25rem 0 .5rem; }
+.siparisler .satir { flex-wrap: wrap; padding: .75rem 0; border-top: 1px solid var(--cizgi); }
+.rapor li { margin-bottom: .35rem; overflow-wrap: anywhere; }
+@media print {
+    .yan-menu, .alt-bilgi, .demo-seridi, .mesajlar, .atla, .rapor .dugme, .rapor summary, .rapor .ipucu { display: none !important; }
+    body, .sayfa { background: #fff; padding: 0; margin: 0; }
+    .rapor .kart { padding: 0; break-inside: avoid; }
+}
+
 /* ---- Tercihler: sade görünüm ve animasyon kapatma ---- */
 .sade .yalniz-zengin, .sade .kisayol p { display: none; }
 .sade .kisayol, .sade .kart:not(.lavanta) { background: var(--beyaz); }

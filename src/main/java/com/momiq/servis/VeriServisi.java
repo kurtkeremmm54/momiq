@@ -9,6 +9,7 @@ import com.momiq.depo.KullaniciDeposu;
 import com.momiq.depo.NotDeposu;
 import com.momiq.depo.PaylasimDeposu;
 import com.momiq.depo.RandevuDeposu;
+import com.momiq.depo.SiparisDeposu;
 import com.momiq.depo.TekmeDeposu;
 import com.momiq.model.Kullanici;
 import java.time.Clock;
@@ -34,13 +35,14 @@ public class VeriServisi {
     private final GunlukDurumDeposu gunlukDeposu;
     private final BildirimAyariDeposu bildirimAyariDeposu;
     private final PaylasimDeposu paylasimDeposu;
+    private final SiparisDeposu siparisDeposu;
     private final Clock saat;
 
     public VeriServisi(KullaniciServisi kullaniciServisi, KullaniciDeposu kullaniciDeposu,
             GebelikDeposu gebelikDeposu, TekmeDeposu tekmeDeposu, KiloDeposu kiloDeposu,
             RandevuDeposu randevuDeposu, NotDeposu notDeposu, KontrolListesiDeposu listeDeposu,
             GunlukDurumDeposu gunlukDeposu, BildirimAyariDeposu bildirimAyariDeposu,
-            PaylasimDeposu paylasimDeposu, Clock saat) {
+            PaylasimDeposu paylasimDeposu, SiparisDeposu siparisDeposu, Clock saat) {
         this.kullaniciServisi = kullaniciServisi;
         this.kullaniciDeposu = kullaniciDeposu;
         this.gebelikDeposu = gebelikDeposu;
@@ -52,6 +54,7 @@ public class VeriServisi {
         this.gunlukDeposu = gunlukDeposu;
         this.bildirimAyariDeposu = bildirimAyariDeposu;
         this.paylasimDeposu = paylasimDeposu;
+        this.siparisDeposu = siparisDeposu;
         this.saat = saat;
     }
 
@@ -69,6 +72,7 @@ public class VeriServisi {
         veriler.put("gunlukDurumlar", gunlukDeposu.findByKullaniciOrderByTarihDesc(kullanici));
         veriler.put("bildirimAyarlari", bildirimAyariDeposu.findByKullanici(kullanici).orElse(null));
         veriler.put("paylasimIzinleri", paylasimDeposu.findBySahipOrderById(kullanici));
+        veriler.put("siparisler", siparisDeposu.findByKullaniciOrderByIdDesc(kullanici));
         return veriler;
     }
 

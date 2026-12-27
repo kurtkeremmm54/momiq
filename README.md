@@ -48,6 +48,7 @@ macOS/Linux: `MOMIQ_VT_SIFRE=... ./mvnw spring-boot:run`
 | `MOMIQ_GUVENLI_CEREZ` | `false` | HTTPS ile yayınlarken `true` yapın |
 | `MOMIQ_YAPAY_ZEKA_ACIK` | `false` | `true` ise asistan Claude modeline bağlanır |
 | `ANTHROPIC_API_KEY` | – | Yalnızca yapay zekâ açıkken gerekir ([Claude Console](https://platform.claude.com)); kullanım ücretlidir |
+| `IYZICO_API_ANAHTARI`, `IYZICO_GIZLI_ANAHTAR` | – | iyzico **test** anahtarları (`sandbox-` ile başlar). Boşsa Premium ödemesi kapalıdır |
 
 Bütün ayarlar açıklamalarıyla [application.properties](src/main/resources/application.properties) dosyasındadır. **Uygulamanın adı** oradaki `momiq.uygulama-adi` satırından değişir.
 
@@ -108,6 +109,8 @@ Tam SQL: [docs/veritabani-semasi.sql](docs/veritabani-semasi.sql)
 | `kontrol_listeleri` | Liste maddeleri (şifreli) | Kullanıcı ile 1-n |
 | `gunluk_durumlar` | Günlük ruh hâli ve belirti | Kullanıcı ile 1-n, günde bir kayıt |
 | `paylasim_izinleri` | Yakınlara verilen izinler | Sahip ve izleyici olarak iki kullanıcı |
+| `siparisler` | Premium siparişleri ve ödeme durumu (kart bilgisi tutulmaz) | Kullanıcı ile 1-n |
+| `siparis_urunleri` | Siparişteki ürünler: ad, adet, birim fiyat | Sipariş ile 1-n |
 | `bebek_gelisimleri` | 42 haftalık içerik | Ortak içerik |
 | `saglik_icerikleri` | Asistanın kaynak metinleri | Ortak içerik |
 
@@ -144,10 +147,15 @@ Kayıt ve demo dışındaki bütün `/api` adresleri giriş ister. Veri değişt
 | GET, DELETE | `/api/paylasimlar/gelen`, `/api/paylasimlar/gelen/{id}` | Benimle paylaşılanlar |
 | POST | `/api/asistan` | Soru sorma |
 | PUT, DELETE | `/api/asistan/onay` | Asistanı açma, kapatma |
+| GET | `/api/premium` | Üyelik bilgisi ve siparişler |
+| POST | `/odeme` | Sipariş oluşturma ve ödeme sayfası (HTML) |
+| POST | `/api/premium/siparisler/{id}/kontrol` | Yarıda kalan ödemenin sonucunu sorma |
+| GET | `/api/premium/rapor` | Doktor raporu (yalnızca Premium) |
+| POST | `/odeme/sonuc` | iyzico'nun ödeme sonunda döndüğü adres |
 
 ## 7. Test sonuçları
 
-23 Aralık 2026: **69 test çalıştı, 69'u geçti.**
+27 Aralık 2026: **85 test çalıştı, 85'i geçti.**
 
 | Sınıf | Test | Kapsam |
 |---|---|---|
@@ -156,6 +164,8 @@ Kayıt ve demo dışındaki bütün `/api` adresleri giriş ister. Veri değişt
 | `BildirimTesti` | 5 | Tercihlerin kaydı, sessiz saat, susturma, durum değişince kapanma |
 | `GuvenlikTesti` | 10 | Giriş, başkasının kaydına erişememe, paylaşım, dışa aktarma, silme, demo |
 | `AsistanTesti` | 27 | Acil durum kuralları, kaynaklı yanıt, kaynak yokken dürüst yanıt |
+| `OdemeTesti` | 11 | Sipariş, ödeme sayfası, tekrar gelen sonuç, yanlış tutar, süre, doktor raporu (iyzico'nun taklidiyle) |
+| `IyzicoTesti` | 5 | Modellerin iyzico nesnelerine çevrilmesi, yalnızca test anahtarı kabulü, yanıtın imzası |
 
 Ayrıca MySQL 8.0 üzerinde tarayıcıyla elle denendi: kayıt, kurulum, ekleme-düzenleme-silme akışları, 320 px genişlikte büyük yazı, İngilizce arayüz ve sunucu kapalıyken çevrimdışı ekran.
 
@@ -193,7 +203,21 @@ Yazı tipleri (Literata, Figtree) açık lisanslıdır; lisansları `static/yazi
 - Tekil gebeliğe göre hazırlanmıştır; çoğul gebelik için ayrı içerik yoktur.
 - KVKK aydınlatma metni ve hukuki uygunluk için uzman desteği alınmalıdır.
 
-## 11. Yayınlama: GitHub ve AWS
+## 11. Premium ve iyzico
+
+Ödeme yalnızca iyzico'nun **test ortamında** (sandbox) çalışır; gerçek para çekilmez. `sandbox-` ile başlamayan anahtarlar kabul edilmez.
+
+1. Kullanıcı `/premium` sayfasında süreyi seçip **Ödemeye geç** der. `SiparisServisi` siparişi `siparisler` ve `siparis_urunleri` tablolarına "bekliyor" olarak kaydeder.
+2. `OdemeServisi`, Momiq modellerini iyzico nesnelerine çevirir: `Kullanici` → `Buyer` ve `Address`, `SiparisUrun` → `BasketItem`, `Siparis` → `CreateCheckoutFormInitializeRequest`.
+3. iyzico'nun gönderdiği form (`CheckoutFormInitialize`) `odeme.html` sayfasına eklenir. Kart bilgisi doğrudan iyzico'ya gider, Momiq'in sunucusuna gelmez.
+4. Ödeme bitince tarayıcı `/odeme/sonuc` adresine döner. Bu istekten yalnızca `token` alınır.
+5. Sonuç `RetrieveCheckoutFormRequest` ile iyzico'ya ayrıca sorulur. İmza, tutar ve sipariş numarası uyuşuyorsa Premium açılır.
+
+iyzico'nun kodu yalnızca ödeme sayfasında çalışabilir (`Content-Security-Policy`) ve o sayfada sağlık bilgisi bulunmaz. iyzico'ya ad, e-posta ve sipariş tutarı gönderilir; Momiq'in sormadığı kimlik numarası ve adres yerine test değerleri kullanılır. Gerçek ödemeye geçmek için bu bilgilerin alınması, satış sözleşmesi, iade koşulları ve iyzico üye iş yeri başvurusu gerekir.
+
+Sunucuda anahtarları girmek için: `sudo bash momiq/sunucu/iyzico-anahtar.sh`
+
+## 12. Yayınlama: GitHub ve AWS
 
 Site, AWS EC2 üzerindeki Ubuntu sunucusunda çalışır. Kodun yolu: bilgisayar → GitHub → EC2.
 

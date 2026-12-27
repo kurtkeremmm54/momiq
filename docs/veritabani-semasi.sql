@@ -142,6 +142,30 @@ CREATE TABLE `saglik_icerikleri` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `UKiyxsx5ci2uixmoqte8exb2bo7` (`baslik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+CREATE TABLE `siparis_urunleri` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `adet` int NOT NULL,
+  `birim_fiyat` decimal(10,2) NOT NULL,
+  `urun_adi` varchar(100) NOT NULL,
+  `siparis_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `FK3kepjwvxx4cwbdfbmbgpiq5mx` (`siparis_id`),
+  CONSTRAINT `FK3kepjwvxx4cwbdfbmbgpiq5mx` FOREIGN KEY (`siparis_id`) REFERENCES `siparisler` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+CREATE TABLE `siparisler` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `durum` enum('BASARILI','BASARISIZ','BEKLIYOR') NOT NULL,
+  `iyzico_no` varchar(50) DEFAULT NULL,
+  `olusturma` datetime(6) NOT NULL,
+  `premium_bitis` datetime(6) DEFAULT NULL,
+  `token` varchar(100) DEFAULT NULL,
+  `toplam_tutar` decimal(10,2) NOT NULL,
+  `kullanici_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UKde5pwpw66vihnb9d8gdali84b` (`token`),
+  KEY `FKkhy8r92cpdo6tnw3crupugkkh` (`kullanici_id`),
+  CONSTRAINT `FKkhy8r92cpdo6tnw3crupugkkh` FOREIGN KEY (`kullanici_id`) REFERENCES `kullanicilar` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 CREATE TABLE `tekme_kayitlari` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `tur` enum('DONME','KIPIRTI','TEKME') NOT NULL,

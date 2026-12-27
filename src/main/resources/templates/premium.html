@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{premium.baslik}, ~{::main}, 'premium')}">
+<main id="icerik" class="dar">
+    <div th:replace="~{parcalar/ortak :: baslik(#{premium.baslik}, #{premium.aciklama})}"></div>
+    <section class="kart lavanta" id="premium"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></section>
+    <form class="kart form" id="odeme-formu" method="post" th:action="@{/odeme}" hidden>
+        <h2 th:text="#{premium.odemeBaslik}"></h2>
+        <label><span th:text="#{premium.sure}"></span><select name="adet"></select></label>
+        <p th:text="#{premium.odemeMetin}"></p>
+        <p><strong th:text="#{premium.testBaslik}"></strong></p>
+        <button class="dugme" th:text="#{premium.odemeDugme}"></button>
+    </form>
+    <section class="kart" id="gecmis" hidden><h2 th:text="#{premium.gecmis}"></h2><ul class="liste siparisler"></ul></section>
+    <p class="bilgi" th:text="#{premium.ucretsiz}"></p>
+</main>
+</html>

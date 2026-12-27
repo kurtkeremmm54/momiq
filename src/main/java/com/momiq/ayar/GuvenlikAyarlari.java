@@ -19,10 +19,13 @@ import org.springframework.web.servlet.LocaleResolver;
 @Configuration
 public class GuvenlikAyarlari {
 
+    // iyzico ödeme bitince bu adrese başka bir siteden POST gönderir.
+    private static final String ODEME_DONUSU = "/odeme/sonuc";
+
     // Giriş yapmadan açılabilen adresler. Geri kalan her şey giriş ister.
     private static final String[] HERKESE_ACIK = {
             "/", "/giris", "/kayit", "/gizlilik", "/error",
-            "/api/hesap/kayit", "/api/hesap/demo",
+            "/api/hesap/kayit", "/api/hesap/demo", ODEME_DONUSU,
             "/css/**", "/js/**", "/resimler/**", "/yazi-tipleri/**",
             "/manifest.webmanifest", "/servis-calisani.js", "/cevrimdisi.html"
     };
@@ -37,6 +40,9 @@ public class GuvenlikAyarlari {
         http.authorizeHttpRequests(istek -> istek
                 .requestMatchers(HERKESE_ACIK).permitAll()
                 .anyRequest().authenticated());
+
+        // iyzico bizim CSRF kodumuzu bilemez. Bu adres yalnızca iyzico'ya sorulan sonucu işler.
+        http.csrf(csrf -> csrf.ignoringRequestMatchers(ODEME_DONUSU));
 
         http.formLogin(giris -> giris
                 .loginPage("/giris")

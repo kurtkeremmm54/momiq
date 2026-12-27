@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{parcalar/duzen :: sayfa(#{rapor.baslik}, ~{::main}, 'rapor')}">
+<main id="icerik" class="rapor">
+    <div class="sayfa-basligi yan-yana">
+        <div><h1 th:text="#{rapor.baslik}"></h1><p><span th:text="${kullanici.ad}"></span> · <time class="tarih" th:datetime="${bugun}"></time></p></div>
+        <button type="button" class="dugme" id="yazdir" th:text="#{rapor.yazdir}"></button>
+    </div>
+    <section class="kart" id="ozet"><div th:replace="~{parcalar/ortak :: yukleniyor}"></div></section>
+    <section class="kart"><h2 th:text="#{kilo.baslik}"></h2><div id="grafik" class="grafik"></div>
+        <details id="tablo" hidden open><summary th:text="#{kilo.tablo}"></summary>
+            <table><thead><tr><th scope="col" th:text="#{alan.tarih}"></th><th scope="col" th:text="#{menu.kilo}"></th></tr></thead><tbody></tbody></table></details></section>
+    <section class="kart"><h2 th:text="#{rapor.randevular}"></h2><ul id="rapor-randevular"></ul></section>
+    <section class="kart"><h2 th:text="#{rapor.sorular}"></h2><ul id="rapor-sorular"></ul></section>
+    <section class="kart"><h2 th:text="#{rapor.gunlukler}"></h2><ul id="rapor-gunlukler"></ul></section>
+    <p class="bilgi" th:text="#{rapor.uyari}"></p>
+    <script src="/js/kilo-grafigi.js" defer></script>
+</main>
+</html>

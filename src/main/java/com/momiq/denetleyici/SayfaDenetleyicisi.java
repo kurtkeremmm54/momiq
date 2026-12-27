@@ -7,6 +7,7 @@ import com.momiq.servis.BildirimServisi;
 import com.momiq.servis.GebelikServisi;
 import com.momiq.servis.IslemHatasi;
 import com.momiq.servis.KullaniciServisi;
+import com.momiq.servis.PremiumServisi;
 import com.momiq.servis.YapayZekaIstemcisi;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,17 +37,19 @@ public class SayfaDenetleyicisi {
     private final KullaniciServisi kullaniciServisi;
     private final GebelikServisi gebelikServisi;
     private final BildirimServisi bildirimServisi;
+    private final PremiumServisi premiumServisi;
     private final YapayZekaIstemcisi yapayZeka;
     private final JsonMapper json;
     private final Clock saat;
     private final String uygulamaAdi;
 
     public SayfaDenetleyicisi(KullaniciServisi kullaniciServisi, GebelikServisi gebelikServisi,
-            BildirimServisi bildirimServisi, YapayZekaIstemcisi yapayZeka, JsonMapper json, Clock saat,
-            @Value("${momiq.uygulama-adi}") String uygulamaAdi) {
+            BildirimServisi bildirimServisi, PremiumServisi premiumServisi, YapayZekaIstemcisi yapayZeka,
+            JsonMapper json, Clock saat, @Value("${momiq.uygulama-adi}") String uygulamaAdi) {
         this.kullaniciServisi = kullaniciServisi;
         this.gebelikServisi = gebelikServisi;
         this.bildirimServisi = bildirimServisi;
+        this.premiumServisi = premiumServisi;
         this.yapayZeka = yapayZeka;
         this.json = json;
         this.saat = saat;
@@ -148,6 +151,17 @@ public class SayfaDenetleyicisi {
     @GetMapping("/paylasim")
     public String paylasim() {
         return girisGerekli("paylasim");
+    }
+
+    @GetMapping("/premium")
+    public String premium() {
+        return girisGerekli("premium");
+    }
+
+    /** Rapor yalnızca Premium kullanıcılara açılır. */
+    @GetMapping("/rapor")
+    public String rapor(Model model) {
+        return premiumServisi.premiumVarMi() ? kurulumGerekli(model, "rapor") : "redirect:/premium";
     }
 
     @GetMapping("/bildirimler")

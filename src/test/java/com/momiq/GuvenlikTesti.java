@@ -27,7 +27,7 @@ class GuvenlikTesti extends TestTemeli {
 
     private static final String[] SAYFALAR = { "/ana-sayfa", "/gelisim", "/tekme-sayaci", "/tekme-gecmisi", "/kilo",
             "/kilo-grafigi", "/randevular", "/notlar", "/listeler", "/asistan", "/paylasim", "/bildirimler",
-            "/gizlilik", "/hesap", "/gebelik-durumu", "/kurulum", "/ayarlar", "/daha" };
+            "/gizlilik", "/hesap", "/premium", "/gebelik-durumu", "/kurulum", "/ayarlar", "/daha" };
 
     @Autowired
     private DemoServisi demoServisi;

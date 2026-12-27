@@ -17,6 +17,7 @@
 	<properties>
 		<java.version>17</java.version>
 		<anthropic.version>3.27.0</anthropic.version>
+		<iyzipay.version>2.0.142</iyzipay.version>
 	</properties>
 
 	<dependencies>
@@ -56,6 +57,13 @@
 			<groupId>com.anthropic</groupId>
 			<artifactId>anthropic-java</artifactId>
 			<version>${anthropic.version}</version>
+		</dependency>
+
+		<!-- Premium ödemesi için iyzico'nun resmî Java kütüphanesi -->
+		<dependency>
+			<groupId>com.iyzipay</groupId>
+			<artifactId>iyzipay-java</artifactId>
+			<version>${iyzipay.version}</version>
 		</dependency>
 
 		<!-- Testler: MySQL kurulu olmasa da çalışsın diye bellek içi veritabanı -->

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Ortak iskeleti kullanmaz: iyzico'nun kodu da çalıştığı için bu sayfada sağlık bilgisi bulunmaz. -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{odeme.baslik}">Ödeme</title>
+    <link rel="icon" href="/resimler/simge.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/stil.css">
+</head>
+<body>
+<div class="sayfa">
+    <main class="dar">
+        <h1 th:text="#{odeme.baslik}"></h1>
+        <section class="kart siparis-ozeti">
+            <h2 th:text="#{odeme.ozet}"></h2>
+            <dl>
+                <dt th:text="#{odeme.siparisNo}"></dt><dd th:text="${siparis.siparisNo}"></dd>
+            </dl>
+            <dl th:each="urun : ${siparis.urunler}">
+                <dt class="urun" th:text="${urun.urunAdi}"></dt><dd></dd>
+                <dt th:text="#{odeme.adet}"></dt><dd th:text="${urun.adet}"></dd>
+                <dt th:text="#{odeme.birimFiyat}"></dt><dd th:text="${#numbers.formatDecimal(urun.birimFiyat, 1, 'DEFAULT', 2, 'DEFAULT')} + ' TL'"></dd>
+                <dt th:text="#{odeme.araToplam}"></dt><dd th:text="${#numbers.formatDecimal(urun.araToplam, 1, 'DEFAULT', 2, 'DEFAULT')} + ' TL'"></dd>
+            </dl>
+            <dl class="toplam">
+                <dt th:text="#{odeme.genelToplam}"></dt><dd th:text="${#numbers.formatDecimal(siparis.toplamTutar, 1, 'DEFAULT', 2, 'DEFAULT')} + ' TL'"></dd>
+            </dl>
+        </section>
+        <section class="kart">
+            <h2 th:text="#{odeme.kart}"></h2>
+            <div class="bilgi">
+                <h3 th:text="#{premium.testBaslik}"></h3>
+                <p th:text="#{premium.testMetin}"></p>
+                <dl class="test-karti">
+                    <dt th:text="#{premium.testKart}"></dt><dd>5528 7900 0000 0008</dd>
+                    <dt th:text="#{premium.testTarih}"></dt><dd>12/30</dd>
+                    <dt>CVC</dt><dd>123</dd>
+                    <dt th:text="#{premium.testSms}"></dt><dd>283126</dd>
+                </dl>
+            </div>
+            <!-- iyzico'dan gelen form bu kutunun içine çizilir. -->
+            <div id="iyzipay-checkout-form" class="responsive"></div>
+            <th:block th:utext="${formIcerigi}"></th:block>
+            <p><a class="devam" th:href="${sayfaAdresi}" th:text="#{odeme.formAcilmadi}"></a></p>
+        </section>
+        <p><a class="devam" href="/premium" th:text="#{genel.vazgec}"></a></p>
+    </main>
+</div>
+</body>
+</html>
