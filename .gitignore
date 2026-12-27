@@ -42,3 +42,5 @@ mysql-sifre-yenile.ps1
 # Kişisel çalışma notları
 docs/Momiq-*.pdf
 docs/kod-rehberi.md
+# Sunucuda derlenen dosya
+sunucu/*.jar

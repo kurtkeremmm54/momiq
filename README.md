@@ -187,8 +187,19 @@ Yazı tipleri (Literata, Figtree) açık lisanslıdır; lisansları `static/yazi
 - **Bildirimler uygulama bir sekmede açıkken çalışır.** Uygulama kapalıyken bildirim için Web Push altyapısı gerekir. Randevuyu telefon takvimine eklemek bunun pratik yoludur.
 - **Sağlık içerikleri yalnızca Türkçedir.** İngilizce seçilince arayüz değişir, içerik Türkçe kalır.
 - **Şifreleme serbest metinleri kapsar.** Tarih, kilo değeri, ruh hâli seçimi, randevu başlığı ve yeri ile telefon şifrelenmez.
-- **HTTPS kurulumu dahil değildir.** İnternette yayınlarken HTTPS zorunludur.
+- **Sunucu tek makinedir.** Uygulama ve veritabanı aynı EC2 sunucusunda çalışır; düzenli yedek ayrıca kurulmalıdır.
 - E-posta doğrulama, şifre sıfırlama ve art arda hatalı giriş engeli yoktur.
 - Saatler Türkiye saatine göredir (`momiq.saat-dilimi`).
 - Tekil gebeliğe göre hazırlanmıştır; çoğul gebelik için ayrı içerik yoktur.
 - KVKK aydınlatma metni ve hukuki uygunluk için uzman desteği alınmalıdır.
+
+## 11. Yayınlama: GitHub ve AWS
+
+Site, AWS EC2 üzerindeki Ubuntu sunucusunda çalışır. Kodun yolu: bilgisayar → GitHub → EC2.
+
+1. Bilgisayarda testler çalıştırılır ve kod gönderilir: `git push`
+2. Sunucuda `bash momiq/sunucu/guncelle.sh` çalıştırılır. Betik son kodu GitHub'dan alır, derler ve siteyi yeniden başlatır.
+
+- `sunucu/kur.sh`: Java, MySQL ve Caddy'yi (HTTPS) kurar, uygulamayı hizmet olarak başlatır.
+- `sunucu/guncelle.sh`: Siteyi GitHub'daki son sürüme getirir. Yeni sürüm açılmazsa eskisine döner.
+- Şifreler GitHub'da değil, yalnızca sunucudaki `/etc/momiq.env` dosyasındadır.
