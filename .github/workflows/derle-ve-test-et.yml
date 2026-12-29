@@ -1,0 +1,33 @@
+# GitHub'a her kod gönderildiğinde projeyi derler ve testleri çalıştırır.
+# Sonuç GitHub'daki "Actions" sekmesinde görünür. Siteyi güncellemez; onu sunucu/guncelle.sh yapar.
+name: Derle ve test et
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # Actions sekmesinden elle de başlatılabilir.
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Derleme ve testler
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v7
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      # Testler bellekteki H2 veritabanını kullanır; MySQL veya anahtar gerekmez.
+      - name: Derle ve testleri çalıştır
+        run: ./mvnw -B -ntp package
