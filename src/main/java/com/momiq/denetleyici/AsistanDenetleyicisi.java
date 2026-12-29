@@ -23,6 +23,7 @@ public class AsistanDenetleyicisi {
     public AsistanDenetleyicisi(AsistanServisi asistanServisi, KullaniciServisi kullaniciServisi) {
         this.asistanServisi = asistanServisi;
         this.kullaniciServisi = kullaniciServisi;
+        //github
     }
 
     @PostMapping
